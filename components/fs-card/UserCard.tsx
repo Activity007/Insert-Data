@@ -48,7 +48,7 @@ export default function UserCard({
   updatedAt,
 }: UserType) {
   return (
-    <div className="bg-gray-100 container mx-auto mb-3 rounded-2xl shadow-md hover:shadow-xl transition p-5 flex gap-4 items-center">
+    <div className="bg-gray-100 dark:bg-gray-900 container mx-auto mb-3 rounded-2xl shadow-md hover:shadow-xl transition p-5 flex gap-4 items-center">
       {/* Avatar */}
       <img
         src={avatar}
@@ -59,12 +59,12 @@ export default function UserCard({
       {/* Info */}
       <div className="flex-1">
         <div className="flex items-center justify-between">
-          <h2 className="text-lg font-semibold">{name}</h2>
+          <h2 className="text-lg dark:text-white font-semibold">{name}</h2>
         </div>
 
-        <p className="text-sm text-gray-500 truncate">{email}</p>
+        <p className="text-sm dark:text-white text-gray-500 truncate">{email}</p>
 
-        <div className="mt-2 text-xs text-gray-400 flex gap-4">
+        <div className="mt-2 dark:text-white text-xs text-gray-400 flex gap-4">
           <span>
             Created: {new Date(creationAt).toLocaleDateString()}
           </span>

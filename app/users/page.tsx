@@ -1,6 +1,5 @@
 import UserCard from "@/components/fs-card/UserCard";
 import { UserType } from "@/lib/user";
-import { use } from "react";
 
 export default async function UserPage(){
     const user = await fetch(`https://api.escuelajs.co/api/v1/users`)
