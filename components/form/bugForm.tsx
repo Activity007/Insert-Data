@@ -52,6 +52,8 @@ export function BugReportForm() {
           description: "defualt description",
         },
       })
+
+      // Create submit function and connect to received data from user input
       function myHandleSubmit(data: z.infer<typeof formSchema>) {
 
          }

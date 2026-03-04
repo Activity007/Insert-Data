@@ -1,11 +1,15 @@
-import Link from "next/link"
-export default function Page() {
-    return (
-        <>
-            <main>
-                <h1>Dashboard</h1>
-                <Link href={"/photos/1"}>View Photos</Link>
-            </main>
-        </>
-    )
+import ProductForm from "@/components/form/ProductForm";
+import { getCategories } from "@/lib/data/category";
+
+export default async function Page() {
+  // Await if getCategories is async
+  const categories = await getCategories();
+
+  return (
+    <main className="p-4">
+      <div className="flex flex-col justify-between items-center">
+        <ProductForm categories={categories} />
+      </div>
+    </main>
+  );
 }

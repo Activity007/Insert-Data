@@ -8,6 +8,14 @@ export type ProductRespone = {
     images : [""]
 }
 
+export type ProductRequest = {
+    title: string;
+    price: number;
+    description: string;
+    categoryId: number;
+    images: string[];
+}
+
 export type Category = {
     id : number;
     name : string;

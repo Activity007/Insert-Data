@@ -1,12 +1,13 @@
-import LoginForm from "./loginForm";
-export default function ILoginForm() {
-    return(
-        <>
-        <main>
-            <div>
-                <LoginForm />
-            </div>
-        </main>
-        </>
-    )
+import { LoginForm } from "../login-form";
+
+export default function LoginFormPage() {
+  return (
+    <>
+      <main>
+        <div>
+          <LoginForm/>
+        </div>
+      </main>
+    </>
+  );
 }

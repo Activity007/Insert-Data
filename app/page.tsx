@@ -1,8 +1,7 @@
-import { Card } from "@/components/fs-card/card";
+// import { Card } from "@/components/fs-card/card";
 import ProductListClient from "@/components/fs-card/product-list-client";
-import { fetchAllProducts } from "@/lib/data/product";
+import { fetchAllProducts } from "@/lib/data/products";
 import { Metadata } from "next";
-import Image from "next/image";
 export const metadata: Metadata = {
   title: "Home-iStad",
   description: "Welcome to our homepage! Explore our latest products, services, and updates. Stay connected with us for the best experience.",
@@ -18,5 +17,7 @@ export default function Home() {
     // </div>
   );
 }
+// app/page.tsx
+
 // app/page.tsx
 
