@@ -5,6 +5,8 @@ import { Suspense } from "react";
 import ProduceLoading from "./users/loading";
 import { ThemeProvider } from "@/components/theme-provider";
 import Header from "@/components/header";
+import { ToastContainer } from "react-toastify";
+
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -29,7 +31,8 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
+        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+      >
         <ThemeProvider
           attribute="class"
           defaultTheme="system"
@@ -37,9 +40,10 @@ export default function RootLayout({
           disableTransitionOnChange
         >
           <Header />
-          
+
           <Suspense fallback={<ProduceLoading />}>
             {children}
+            <ToastContainer position="top-right" autoClose={3000} />
           </Suspense>
         </ThemeProvider>
       </body>

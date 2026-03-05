@@ -18,20 +18,20 @@ import * as z from "zod";
 import { CategoryType } from "@/lib/type/category-response";
 import { UploadImage } from "@/lib/data/image";
 import { insertProduct } from "@/lib/data/products";
+import { toast } from "react-toastify";
 
 type Props = {
   categories: CategoryType[];
 };
 
 export default function ProductForm({ categories }: Props) {
-
   const formSchema = z.object({
     title: z.string().min(5, "Product title at least 5 characters long"),
     price: z.coerce.number().min(1, "Price is required"),
     description: z.string().min(10, "Description at least 10 characters"),
     category: z.string().min(1, "Please choose a category"),
     images: z
-      .custom<FileList>((val) => val instanceof FileList)
+      .any()
       .refine((files) => files && files.length > 0, "Please input an image"),
   });
 
@@ -42,41 +42,46 @@ export default function ProductForm({ categories }: Props) {
       price: 0,
       description: "",
       category: "",
-      images: null,
+      images: undefined,
     },
   });
 
   const [uploading, setUploading] = useState(false);
 
-  async function onSubmit(values: z.infer<typeof formSchema>) {
-    try {
-      if (!values.images || values.images.length === 0) return;
-      setUploading(true);
+async function onSubmit(values: z.infer<typeof formSchema>) {
+  try {
+    setUploading(true);
 
-      const imageFormData = new FormData();
-      imageFormData.append("file", values.images[0]);
+    if (!values.images || values.images.length === 0) return;
 
-      const uploadedImage = await UploadImage(imageFormData);
+    const imageFormData = new FormData();
+    imageFormData.append("file", values.images[0]);
 
-      const productData = {
-        title: values.title,
-        price: values.price,
-        description: values.description,
-        categoryId: Number(values.category),
-        images: [uploadedImage.location],
-      };
+    const uploadedImage = await UploadImage(imageFormData);
 
-      const res = await insertProduct(productData);
-      console.log("Product inserted:", res);
+    const productData = {
+      title: values.title,
+      price: values.price,
+      description: values.description,
+      categoryId: Number(values.category),
+      images: [uploadedImage.location],
+    };
 
-      form.reset();
-      form.clearErrors();
-    } catch (err) {
-      console.error("Failed to submit product:", err);
-    } finally {
-      setUploading(false);
-    }
+    await insertProduct(productData);
+
+    // ✅ SUCCESS MESSAGE
+    toast.success("✅ Product created successfully!");
+
+    form.reset();
+  } catch (error) {
+    console.error(error);
+
+    // ❌ ERROR MESSAGE
+    toast.error("❌ Failed to create product");
+  } finally {
+    setUploading(false);
   }
+}
 
   function onReset() {
     form.reset();
@@ -90,6 +95,7 @@ export default function ProductForm({ categories }: Props) {
       className="space-y-8 pt-10"
     >
       <div className="grid grid-cols-12 gap-4">
+        {/* Title */}
         <Controller
           control={form.control}
           name="title"
@@ -101,6 +107,8 @@ export default function ProductForm({ categories }: Props) {
             </Field>
           )}
         />
+
+        {/* Price */}
         <Controller
           control={form.control}
           name="price"
@@ -112,6 +120,8 @@ export default function ProductForm({ categories }: Props) {
             </Field>
           )}
         />
+
+        {/* Description */}
         <Controller
           control={form.control}
           name="description"
@@ -123,6 +133,8 @@ export default function ProductForm({ categories }: Props) {
             </Field>
           )}
         />
+
+        {/* Category */}
         <Controller
           control={form.control}
           name="category"
@@ -145,6 +157,8 @@ export default function ProductForm({ categories }: Props) {
             </Field>
           )}
         />
+
+        {/* Image */}
         <Controller
           control={form.control}
           name="images"
@@ -160,9 +174,20 @@ export default function ProductForm({ categories }: Props) {
             </Field>
           )}
         />
-        <div className="col-span-12">
+
+        {/* Buttons */}
+        <div className="col-span-12 flex-col">
           <Button type="submit" className="w-full" disabled={uploading}>
             {uploading ? "Uploading..." : "Submit"}
+          </Button>
+
+          <Button
+            type="reset"
+            variant="outline"
+            className="w-full mt-3 "
+            disabled={uploading}
+          >
+            Reset
           </Button>
         </div>
       </div>
